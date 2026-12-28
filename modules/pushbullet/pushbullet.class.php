@@ -8,6 +8,31 @@
 */
 //
 //
+if (!function_exists('pushbullet_text')) {
+  function pushbullet_text($key, $default = '')
+  {
+    static $loaded = false;
+    $requestedKey = $key;
+    if (!$loaded) {
+      $loaded = true;
+      if (defined('ROOT')) {
+        $lang = defined('SETTINGS_SITE_LANGUAGE') ? strtolower((string)SETTINGS_SITE_LANGUAGE) : '';
+        if ($lang == 'ua') {
+          $lang = 'uk';
+        }
+        $prefix = ROOT . 'languages/pushbullet_';
+        if ($lang != '' && file_exists($prefix . $lang . '.php')) {
+          include_once($prefix . $lang . '.php');
+        }
+        if (file_exists($prefix . 'default.php')) {
+          include_once($prefix . 'default.php');
+        }
+      }
+    }
+    $name = 'LANG_' . $requestedKey;
+    return defined($name) ? constant($name) : $default;
+  }
+}
 class pushbullet extends module {
 /**
 * pushbullet
@@ -21,6 +46,14 @@ function pushbullet() {
   $this->title="Pushbullet";
   $this->module_category="<#LANG_SECTION_APPLICATIONS#>";
   $this->checkInstalled();
+}
+/**
+* Localized module text with English fallback.
+*
+* @access public
+*/
+function t($key, $default = '') {
+  return pushbullet_text($key, $default);
 }
 /**
 * saveParams
@@ -207,10 +240,10 @@ function usual(&$out) {
             $push_bullet_device_id=trim($devices[$i]);
             if ($push_bullet_device_id) {
                           try {
-                           DebMes("Sending to $push_bullet_device_id title: $title ,  data: $data");
+                           DebMes(sprintf($this->t('PUSHBULLET_LOG_SENDING', 'Sending to %s title: %s, data: %s'), $push_bullet_device_id, $title, $data));
                            $res=$p->pushNote($push_bullet_device_id, $title, $data);
                           } catch(Exception $e){
-                              DebMes("Pushbullet error: ".get_class($e).', '.$e->getMessage());
+                              DebMes(sprintf($this->t('PUSHBULLET_ERROR', 'Pushbullet error: %s, %s'), get_class($e), $e->getMessage()));
                           }
             }
            }
@@ -222,10 +255,10 @@ function usual(&$out) {
             if ($devices[$i]->iden) {
 
                           try {
-                           DebMes("Sending to ".$devices[$i]->iden." title: $title ,  data: $data");
+                           DebMes(sprintf($this->t('PUSHBULLET_LOG_SENDING', 'Sending to %s title: %s, data: %s'), $devices[$i]->iden, $title, $data));
                            $res=$p->pushNote($devices[$i]->iden, $title, $data);
                           } catch(Exception $e){
-                              DebMes("Pushbullet error: ".get_class($e).', '.$e->getMessage());
+                              DebMes(sprintf($this->t('PUSHBULLET_ERROR', 'Pushbullet error: %s, %s'), get_class($e), $e->getMessage()));
                           }
 
             }

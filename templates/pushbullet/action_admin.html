@@ -11,22 +11,22 @@
 <form action="?" method="post" enctype="multipart/form-data" name="frmEdit" class="form-horizontal">
 <fieldset>
 <div class="form-group">
- <label class="control-label"> API Key: (*) </label>
+ <label class="control-label"> <#LANG_PUSHBULLET_API_KEY#> (*) </label>
  <div class="col-lg-6"><input type="text" class="form-control" name="ckey" value="[#CKEY#]" class="input"></div>
 </div>
 
 <div class="form-group">
- <label class="control-label"> Recipient device(s) ID(s): </label>
+ <label class="control-label"> <#LANG_PUSHBULLET_RECIPIENTS#> </label>
  <div class="col-lg-6"><input type="text" class="form-control" name="device_id" value="[#DEVICE_ID#]" class="input"></div>
 </div>
 
 <div class="form-group">
- <label class="control-label"> Minimum message level: </label>
+ <label class="control-label"> <#LANG_PUSHBULLET_MIN_LEVEL#> </label>
  <div class="col-lg-6"><input type="text" class="form-control" name="level" value="[#LEVEL#]" class="input"></div>
 </div>
 
 <div class="form-group">
- <label class="control-label"> Message prefix: </label>
+ <label class="control-label"> <#LANG_PUSHBULLET_PREFIX#> </label>
  <div class="col-lg-6"><input type="text" class="form-control" name="prefix" value="[#PREFIX#]" class="input"></div>
 </div>
 
@@ -40,7 +40,7 @@
 </div>
 
 <div class="form-actions">
-<button type="submit" name="subm" value="Submit" class="btn btn-primary"><#LANG_UPDATE#></button>
+<button type="submit" name="subm" value="<#LANG_SUBMIT#>" class="btn btn-primary"><#LANG_UPDATE#></button>
 <input type="hidden" name="view_mode" value="update_settings">
 <input type="hidden" name="mode" value="update">
 </div>
